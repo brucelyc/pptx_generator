@@ -27,7 +27,7 @@ import themes
 ROOT = Path(__file__).resolve().parent
 NSDECL = ('xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
           'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"')
-VERSION = '1.1'
+VERSION = '1.2'
 EMU = 914400
 RED = 'FF0000'
 
