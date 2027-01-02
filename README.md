@@ -1,4 +1,4 @@
-# 簡報產生器 1.3（Windows 64 位元免安裝版）
+# 簡報產生器 1.4（Windows 64 位元免安裝版）
 
 把 Markdown 檔（或舊的 PowerPoint）拖到批次檔上，就產生套好版型與底圖的 `.pptx`。
 已內附 Python，**不需要安裝任何軟體**；開啟簡報需要 PowerPoint。
@@ -59,6 +59,8 @@ python\python.exe -X utf8 app\make_template.py
 ```
 
 社交工程生命週期圖已內附：`layout: flow`、標題寫「社交工程的生命週期」；上方說明可用 `## 內文` 替換。
+
+四步驟循環圖已內附：`layout: flow`、`name: 四步驟循環圖`，用 `## 文字` 換步驟名稱與說明；寫法見 `版型範例\流程圖範例.md`。
 
 ## 更換底圖
 
