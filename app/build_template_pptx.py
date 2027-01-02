@@ -190,6 +190,17 @@ def diagram_page(name):
     return None
 
 
+def replace_intro(element, text):
+    body = element.find(qn('p:txBody'))
+    first = body.find(qn('a:p'))
+    rpr = copy.deepcopy(first.find(qn('a:r') + '/' + qn('a:rPr')))
+    rpr.attrib.pop('b', None)
+    new = bt.make_para((first.find(qn('a:pPr')), rpr), text)
+    for old in body.findall(qn('a:p')):
+        body.remove(old)
+    body.append(new)
+
+
 def draw_flow(slide, page, ctx):
     name = str(page.get('name') or page['title'])
     source = diagram_page(name)
@@ -208,6 +219,9 @@ def draw_flow(slide, page, ctx):
         for node in element.iter(qn('a:t')):
             if node.text and node.text.strip() in words:
                 node.text = words[node.text.strip()]
+        intro = page['sections'].get('內文', [])
+        if shape.name == '內文' and intro:  # ## 內文 replaces the paragraph of the diagram page
+            replace_intro(element, ' '.join(bt.items(page, '內文')).strip())
         slide.shapes._spTree.append(element)
 
 
